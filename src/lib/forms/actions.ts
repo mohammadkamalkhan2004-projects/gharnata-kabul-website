@@ -5,6 +5,7 @@ import { getTranslations } from 'next-intl/server'
 import { isLocale, type Locale } from '@/i18n/routing'
 import { formatFields, recipients, sendSafely } from '@/lib/email'
 import { getPayloadClient } from '@/lib/payload'
+import { clientIpFrom } from './ip'
 import { isHoneypotFilled, validateCv, verifyTurnstile } from './guard'
 import { rateLimit } from './rateLimit'
 import { applicationSchema, inquirySchema, parseForm, profileSchema, type FieldErrors } from './schemas'
@@ -27,8 +28,7 @@ function echo(formData: FormData): Record<string, string> {
 }
 
 async function clientIp(): Promise<string> {
-  const h = await headers()
-  return h.get('x-forwarded-for')?.split(',')[0]?.trim() || h.get('x-real-ip') || 'local'
+  return clientIpFrom(await headers())
 }
 
 function localeOf(formData: FormData): Locale {

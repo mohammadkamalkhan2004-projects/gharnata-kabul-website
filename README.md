@@ -136,7 +136,7 @@ The project is ready to deploy; only configuration changes are needed.
    - real SMTP details (`SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `MAIL_FROM_ADDRESS`)
    - optional: `S3_*` for Cloudflare R2 or AWS S3 file storage, and `NEXT_PUBLIC_TURNSTILE_SITE_KEY` / `TURNSTILE_SECRET_KEY` for extra spam protection
 3. **Start:** `docker compose -f docker-compose.prod.yml up -d --build`. On first start the database tables are created automatically from `src/migrations`.
-4. **HTTPS:** put Caddy, Nginx or Traefik in front of port 3000 with a certificate for the domain.
+4. **HTTPS:** put Caddy, Nginx or Traefik in front of port 3000 with a certificate for the domain. Have the proxy pass the visitor's address (`X-Real-IP` or `X-Forwarded-For`; Caddy does this by default) so the forms' spam limit counts each visitor separately.
 5. **Content:** run the seed once inside the container, or move your local database with `pg_dump` / `pg_restore` and copy the `uploads/` folder.
 
 **When you change the content model** (fields or collections in `src/collections`), create a migration before deploying:
