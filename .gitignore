@@ -51,3 +51,6 @@ node_modules/
 
 # local tooling
 /.superpowers/
+
+# uploaded files (local storage)
+/uploads/

@@ -1,34 +1,103 @@
 import { postgresAdapter } from '@payloadcms/db-postgres'
+import { nodemailerAdapter } from '@payloadcms/email-nodemailer'
 import { lexicalEditor } from '@payloadcms/richtext-lexical'
+import { s3Storage } from '@payloadcms/storage-s3'
+import { en } from '@payloadcms/translations/languages/en'
+import { fa } from '@payloadcms/translations/languages/fa'
 import path from 'path'
 import { buildConfig } from 'payload'
 import { fileURLToPath } from 'url'
 import sharp from 'sharp'
 
-import { Users } from './collections/Users'
+import { Applications } from './collections/Applications'
+import { CVs } from './collections/CVs'
+import { Inquiries } from './collections/Inquiries'
+import { Jobs } from './collections/Jobs'
 import { Media } from './collections/Media'
+import { News } from './collections/News'
+import { Offices } from './collections/Offices'
+import { ProfileDownloads } from './collections/ProfileDownloads'
+import { Projects } from './collections/Projects'
+import { Sectors } from './collections/Sectors'
+import { Services } from './collections/Services'
+import { TeamMembers } from './collections/TeamMembers'
+import { Users } from './collections/Users'
+import { AboutPage } from './globals/AboutPage'
+import { HomePage } from './globals/HomePage'
+import { PrivacyPage } from './globals/PrivacyPage'
+import { SiteSettings } from './globals/SiteSettings'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
 
+const useS3 = Boolean(process.env.S3_BUCKET)
+
 export default buildConfig({
+  serverURL: process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000',
   admin: {
     user: Users.slug,
-    importMap: {
-      baseDir: path.resolve(dirname),
-    },
+    importMap: { baseDir: path.resolve(dirname) },
+    meta: { titleSuffix: ' · Gharnata Admin' },
   },
-  collections: [Users, Media],
+  i18n: { supportedLanguages: { en, fa }, fallbackLanguage: 'en' },
+  localization: {
+    locales: [
+      { code: 'en', label: 'English' },
+      { code: 'fa', label: 'دری (Dari)', rtl: true },
+      { code: 'ps', label: 'پښتو (Pashto)', rtl: true },
+    ],
+    defaultLocale: 'en',
+    fallback: true,
+  },
+  collections: [
+    Projects,
+    Services,
+    Sectors,
+    TeamMembers,
+    News,
+    Media,
+    Jobs,
+    Inquiries,
+    Applications,
+    ProfileDownloads,
+    CVs,
+    Offices,
+    Users,
+  ],
+  globals: [HomePage, AboutPage, PrivacyPage, SiteSettings],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',
-  typescript: {
-    outputFile: path.resolve(dirname, 'payload-types.ts'),
-  },
+  typescript: { outputFile: path.resolve(dirname, 'payload-types.ts') },
   db: postgresAdapter({
-    pool: {
-      connectionString: process.env.DATABASE_URL || '',
+    pool: { connectionString: process.env.DATABASE_URL || '' },
+    migrationDir: path.resolve(dirname, 'migrations'),
+  }),
+  email: nodemailerAdapter({
+    defaultFromAddress: process.env.MAIL_FROM_ADDRESS || 'no-reply@gharnata.af',
+    defaultFromName: process.env.MAIL_FROM_NAME || 'Gharnata Kabul',
+    skipVerify: true,
+    transportOptions: {
+      host: process.env.SMTP_HOST || '127.0.0.1',
+      port: Number(process.env.SMTP_PORT || 1025),
+      secure: Number(process.env.SMTP_PORT) === 465,
+      auth: process.env.SMTP_USER ? { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS } : undefined,
     },
   }),
   sharp,
-  plugins: [],
+  plugins: useS3
+    ? [
+        s3Storage({
+          collections: { media: true, cvs: { signedDownloads: true } },
+          bucket: process.env.S3_BUCKET || '',
+          config: {
+            region: process.env.S3_REGION || 'auto',
+            endpoint: process.env.S3_ENDPOINT || undefined,
+            credentials: {
+              accessKeyId: process.env.S3_ACCESS_KEY_ID || '',
+              secretAccessKey: process.env.S3_SECRET_ACCESS_KEY || '',
+            },
+          },
+        }),
+      ]
+    : [],
 })
