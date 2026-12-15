@@ -63,7 +63,7 @@ multilingual, fully dynamic site with the least custom code and risk.
 
 ## 5. Technology stack
 
-- **Next.js 15** (App Router, React 19, Server Components), **TypeScript** (strict).
+- **Next.js 16** (App Router, React 19, Server Components), **TypeScript** (strict).
 - **Payload CMS 3** (admin at `/admin`, REST + Local API), **PostgreSQL 17** via
   `@payloadcms/db-postgres` (Drizzle under the hood, with migrations).
 - **Tailwind CSS v4** + **shadcn/ui** components; **Motion** for restrained animations.
