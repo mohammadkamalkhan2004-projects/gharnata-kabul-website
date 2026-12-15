@@ -2,12 +2,14 @@ import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { PageHeader } from '@/components/sections/PageHeader'
 import { Container } from '@/components/ui/Container'
 import type { Locale } from '@/i18n/routing'
-import { getSiteSettings } from '@/lib/queries'
+import { getSectors, getSiteSettings } from '@/lib/queries'
+import { InquiryForm } from '@/components/forms/InquiryForm'
+import { ProfileDownload } from '@/components/forms/ProfileDownload'
 
 export default async function ContactPage({ params }: { params: Promise<{ locale: Locale }> }) {
   const { locale } = await params
   setRequestLocale(locale)
-  const [t, settings] = await Promise.all([getTranslations(), getSiteSettings(locale)])
+  const [t, settings, sectors] = await Promise.all([getTranslations(), getSiteSettings(locale), getSectors(locale)])
   const lat = settings.latitude ?? 34.5281
   const lng = settings.longitude ?? 69.1723
   const d = 0.012
@@ -21,7 +23,7 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
           <h2 id="inquiry" className="text-2xl font-semibold">
             {t('contact.formTitle')}
           </h2>
-          <div id="inquiry-form-slot" />
+          <InquiryForm sectors={sectors.map((s) => s.name)} />
         </section>
         <aside className="space-y-10 lg:col-span-5">
           <div className="border border-ink">
@@ -58,6 +60,7 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
               </div>
             </dl>
           </div>
+          <ProfileDownload />
           <iframe
             title={t('contact.mapTitle')}
             src={map}

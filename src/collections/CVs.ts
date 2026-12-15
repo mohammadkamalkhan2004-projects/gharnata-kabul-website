@@ -1,12 +1,8 @@
 import type { CollectionConfig } from 'payload'
 import { isAdmin, isAdminOrHR, nobody } from '@/access/roles'
+import { CV_MIME_TYPES } from '@/lib/forms/guard'
 
-export const CV_MAX_BYTES = 5 * 1024 * 1024
-export const CV_MIME_TYPES = [
-  'application/pdf',
-  'application/msword',
-  'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
-]
+
 
 /** Private uploads: CV files attached to job applications. Never public. */
 export const CVs: CollectionConfig = {

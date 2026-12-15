@@ -8,6 +8,10 @@ const __filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(__filename)
 
 const nextConfig: NextConfig = {
+  experimental: {
+    // Job applications include a CV of up to 5 MB.
+    serverActions: { bodySizeLimit: '6mb' },
+  },
   images: {
     localPatterns: [
       {

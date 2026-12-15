@@ -206,5 +206,12 @@
     "title": "Page not found",
     "text": "The page you are looking for has moved or does not exist.",
     "back": "Go to the home page"
+  },
+  "emails": {
+    "inquirySubject": "We received your request",
+    "inquiryBody": "Dear {name},\n\nThank you for contacting Gharnata Construction and Engineering Consulting. We have received your request on behalf of {organisation} and a member of our team will reply within two working days.\n\nYour message:\n{message}\n\nGharnata, Kabul office",
+    "applicationSubject": "We received your application",
+    "applicationBody": "Dear {name},\n\nThank you for applying for “{position}” at Gharnata Construction and Engineering Consulting. Our HR team reviews every application and will contact shortlisted candidates.\n\nGharnata, Kabul office",
+    "openApplication": "Open application"
   }
 }

@@ -7,6 +7,7 @@ import { PageHeader } from '@/components/sections/PageHeader'
 import { Container } from '@/components/ui/Container'
 import type { Locale } from '@/i18n/routing'
 import { getAboutPage } from '@/lib/queries'
+import { ProfileDownload } from '@/components/forms/ProfileDownload'
 
 export default async function AboutPage({ params }: { params: Promise<{ locale: Locale }> }) {
   const { locale } = await params
@@ -22,7 +23,11 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
 
   return (
     <>
-      <PageHeader title={t('about.title')} intro={t('about.intro')} />
+      <PageHeader title={t('about.title')} intro={t('about.intro')}>
+        <div className="mt-10">
+          <ProfileDownload />
+        </div>
+      </PageHeader>
       <Container className="py-16 md:py-24">
         <CmsImage media={about.image} placeholderLabel={t('common.photoPending')} className="aspect-[21/9] w-full" />
         <div className="mt-16 divide-y divide-line border-y border-line">
