@@ -137,7 +137,13 @@
     "deadline": "وروستۍ نېټه",
     "requirements": "شرطونه",
     "applyTitle": "د دې بست لپاره غوښتنلیک",
-    "applyOpenTitle": "عمومي غوښتنلیک لېږل"
+    "applyOpenTitle": "عمومي غوښتنلیک لېږل",
+    "types": {
+      "fullTime": "بشپړ وخت",
+      "partTime": "نیم وخت",
+      "contract": "قراردادي",
+      "internship": "کارزده کړه"
+    }
   },
   "news": {
     "title": "خبرونه",

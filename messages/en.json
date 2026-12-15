@@ -137,7 +137,13 @@
     "deadline": "Apply by",
     "requirements": "Requirements",
     "applyTitle": "Apply for this position",
-    "applyOpenTitle": "Send an open application"
+    "applyOpenTitle": "Send an open application",
+    "types": {
+      "fullTime": "Full-time",
+      "partTime": "Part-time",
+      "contract": "Contract",
+      "internship": "Internship"
+    }
   },
   "news": {
     "title": "News",

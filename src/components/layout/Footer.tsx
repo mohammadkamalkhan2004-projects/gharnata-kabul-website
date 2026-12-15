@@ -5,6 +5,7 @@ import { getOffices, getSiteSettings } from '@/lib/queries'
 import { GirihPattern } from '../art/GirihPattern'
 import { Container } from '../ui/Container'
 import { navItems } from './navItems'
+import { formatNumber } from '@/lib/format'
 import { Wordmark } from './Wordmark'
 
 export async function Footer({ locale }: { locale: Locale }) {
@@ -14,7 +15,7 @@ export async function Footer({ locale }: { locale: Locale }) {
     getSiteSettings(locale),
     getOffices(locale),
   ])
-  const year = new Date().getFullYear()
+  const year = formatNumber(new Date().getFullYear(), locale)
   const socials = (['linkedin', 'facebook', 'x', 'youtube'] as const).filter((k) => settings[k])
 
   return (

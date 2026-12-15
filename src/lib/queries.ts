@@ -58,7 +58,7 @@ export async function getProjects({
   if (sector) {
     const s = await payload.find({ collection: 'sectors', where: { slug: { equals: sector } }, limit: 1, depth: 0 })
     if (!s.docs[0]) return []
-    and.push({ sectors: { contains: s.docs[0].id } })
+    and.push({ sectors: { in: [s.docs[0].id] } })
   }
   const { docs } = await payload.find({
     collection: 'projects',

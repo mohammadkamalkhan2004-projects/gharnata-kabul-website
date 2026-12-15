@@ -137,7 +137,13 @@
     "deadline": "آخرین مهلت",
     "requirements": "شرایط",
     "applyTitle": "درخواست برای این بست",
-    "applyOpenTitle": "فرستادن درخواست عمومی"
+    "applyOpenTitle": "فرستادن درخواست عمومی",
+    "types": {
+      "fullTime": "تمام‌وقت",
+      "partTime": "نیمه‌وقت",
+      "contract": "قراردادی",
+      "internship": "کارآموزی"
+    }
   },
   "news": {
     "title": "اخبار",
