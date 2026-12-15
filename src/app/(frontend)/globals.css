@@ -1,0 +1,104 @@
+@import 'tailwindcss';
+
+/*
+ * Brand tokens — the ONLY place colours and type are defined.
+ * To change the palette later, edit the values in this block.
+ */
+@theme {
+  --color-brand: #7a1f2b; /* deep red */
+  --color-brand-dark: #4e1219; /* footer, hover */
+  --color-brand-soft: #efe3e1; /* tints behind brand elements */
+  --color-paper: #f7f4ef; /* off-white page background */
+  --color-surface: #ffffff;
+  --color-stone: #ebe5dc; /* secondary surfaces */
+  --color-ink: #1f1b1a; /* body text */
+  --color-muted: #6b6461; /* secondary text */
+  --color-line: #ddd5ca; /* hairlines */
+
+  --font-sans: var(--font-archivo), var(--font-vazirmatn), ui-sans-serif, system-ui, sans-serif;
+  --font-arabic: var(--font-vazirmatn), var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+
+  --text-display: clamp(2.6rem, 1.6rem + 4.2vw, 5.25rem);
+  --text-display--line-height: 1.02;
+  --text-headline: clamp(1.9rem, 1.4rem + 2vw, 3rem);
+  --text-headline--line-height: 1.1;
+
+  --container-page: 84rem;
+}
+
+@layer base {
+  html {
+    @apply bg-paper text-ink antialiased;
+    font-family: var(--font-sans);
+    text-rendering: optimizeLegibility;
+  }
+  html[dir='rtl'] {
+    font-family: var(--font-arabic);
+  }
+  html[dir='rtl'] body {
+    line-height: 1.8;
+  }
+  body {
+    @apply min-h-dvh;
+    line-height: 1.6;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-stretch: 112%;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+  html[dir='rtl'] h1,
+  html[dir='rtl'] h2,
+  html[dir='rtl'] h3,
+  html[dir='rtl'] h4 {
+    letter-spacing: 0;
+    line-height: 1.35;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 3px;
+  }
+  ::selection {
+    background: var(--color-brand);
+    color: var(--color-paper);
+  }
+}
+
+@utility figure-num {
+  font-variant-numeric: tabular-nums lining-nums;
+  font-stretch: 125%;
+  letter-spacing: -0.03em;
+}
+
+/* Line-drawing entrance for the hero geometry (one orchestrated moment). */
+@keyframes draw {
+  from {
+    stroke-dashoffset: var(--len, 1200);
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.draw-in path,
+.draw-in line,
+.draw-in circle,
+.draw-in polygon {
+  stroke-dasharray: var(--len, 1200);
+  stroke-dashoffset: 0;
+  animation: draw 2.4s cubic-bezier(0.65, 0, 0.35, 1) both;
+  animation-delay: calc(var(--i, 0) * 60ms);
+}
+@media (prefers-reduced-motion: reduce) {
+  .draw-in path,
+  .draw-in line,
+  .draw-in circle,
+  .draw-in polygon {
+    animation: none;
+  }
+}
