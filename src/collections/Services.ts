@@ -27,6 +27,15 @@ export const Services: CollectionConfig = {
       type: 'array',
       fields: [{ name: 'text', type: 'text', localized: true, required: true }],
     },
+    {
+      name: 'icon',
+      type: 'select',
+      admin: { position: 'sidebar', description: 'Line drawing shown with the service.' },
+      options: [
+        'masterplan', 'hospital', 'interior', 'heritage', 'exhibition', 'rail', 'bridge', 'mep',
+        'survey', 'soil', 'cost', 'management', 'environment',
+      ].map((v) => ({ label: v, value: v })),
+    },
     { name: 'image', type: 'upload', relationTo: 'media' },
     { name: 'order', type: 'number', defaultValue: 0, admin: { position: 'sidebar' } },
   ],

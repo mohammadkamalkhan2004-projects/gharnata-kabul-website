@@ -335,6 +335,26 @@ export interface Service {
         id?: string | null;
       }[]
     | null;
+  /**
+   * Line drawing shown with the service.
+   */
+  icon?:
+    | (
+        | 'masterplan'
+        | 'hospital'
+        | 'interior'
+        | 'heritage'
+        | 'exhibition'
+        | 'rail'
+        | 'bridge'
+        | 'mep'
+        | 'survey'
+        | 'soil'
+        | 'cost'
+        | 'management'
+        | 'environment'
+      )
+    | null;
   image?: (number | null) | Media;
   order?: number | null;
   updatedAt: string;
@@ -734,6 +754,7 @@ export interface ServicesSelect<T extends boolean = true> {
         text?: T;
         id?: T;
       };
+  icon?: T;
   image?: T;
   order?: T;
   updatedAt?: T;
