@@ -14,7 +14,8 @@ export function slugify(input: string): string {
 
 const formatSlug =
   (sourceField: string): FieldHook =>
-  async ({ value, data, originalDoc, req, collection, operation, id }) => {
+  async ({ value, data, originalDoc, req, collection, operation }) => {
+    const id = originalDoc?.id
     if (typeof value === 'string' && value.trim()) return slugify(value)
     if (operation === 'update' && originalDoc?.slug) return originalDoc.slug
     if (req.locale && req.locale !== 'en' && req.locale !== 'all') return value

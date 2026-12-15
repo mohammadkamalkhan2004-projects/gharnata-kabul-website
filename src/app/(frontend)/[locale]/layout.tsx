@@ -4,6 +4,8 @@ import { Archivo, Vazirmatn } from 'next/font/google'
 import { NextIntlClientProvider, hasLocale } from 'next-intl'
 import { setRequestLocale } from 'next-intl/server'
 import { routing, isRtl, type Locale } from '@/i18n/routing'
+import { Header } from '@/components/layout/Header'
+import { Footer } from '@/components/layout/Footer'
 import '../globals.css'
 
 const archivo = Archivo({
@@ -18,6 +20,8 @@ const vazirmatn = Vazirmatn({
   variable: '--font-vazirmatn',
   display: 'swap',
 })
+
+export const dynamic = 'force-dynamic'
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }))
@@ -41,7 +45,11 @@ export default async function LocaleLayout({
       className={`${archivo.variable} ${vazirmatn.variable}`}
     >
       <body>
-        <NextIntlClientProvider>{children}</NextIntlClientProvider>
+        <NextIntlClientProvider>
+          <Header locale={locale as Locale} />
+          <main id="main">{children}</main>
+          <Footer locale={locale as Locale} />
+        </NextIntlClientProvider>
       </body>
     </html>
   )
