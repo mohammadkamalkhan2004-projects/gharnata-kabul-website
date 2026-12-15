@@ -6,6 +6,7 @@ import { ProjectRegister } from '@/components/sections/ProjectRegister'
 import { Container } from '@/components/ui/Container'
 import { Link } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/routing'
+import { buildMetadata } from '@/lib/seo'
 import { provinceName } from '@/lib/provinces'
 import { getProjectBySlug, getProjects } from '@/lib/queries'
 import type { Media, Sector } from '@/payload-types'
@@ -125,4 +126,17 @@ export default async function ProjectPage({ params }: { params: Promise<{ locale
       <CallToAction title={t('home.ctaTitle')} text={t('home.ctaText')} button={t('home.ctaButton')} />
     </>
   )
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: Locale; slug: string }> }) {
+  const { locale, slug } = await params
+  const doc = await getProjectBySlug(slug, locale)
+  if (!doc) return {}
+  return buildMetadata({
+    locale,
+    path: `/projects/${slug}`,
+    title: doc.title,
+    description: doc.summary,
+    image: doc.coverImage && typeof doc.coverImage === 'object' ? doc.coverImage.url : null,
+  })
 }

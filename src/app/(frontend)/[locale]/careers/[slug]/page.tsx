@@ -4,6 +4,7 @@ import { RichText } from '@/components/RichText'
 import { Container } from '@/components/ui/Container'
 import { Link } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/routing'
+import { buildMetadata } from '@/lib/seo'
 import { formatDate } from '@/lib/format'
 import { getJobBySlug } from '@/lib/queries'
 import { ApplicationSection } from '@/components/forms/ApplicationSection'
@@ -66,4 +67,17 @@ export default async function JobPage({ params }: { params: Promise<{ locale: Lo
       </Container>
     </>
   )
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: Locale; slug: string }> }) {
+  const { locale, slug } = await params
+  const doc = await getJobBySlug(slug, locale)
+  if (!doc) return {}
+  return buildMetadata({
+    locale,
+    path: `/careers/${slug}`,
+    title: doc.title,
+    description: doc.summary,
+    image: null,
+  })
 }

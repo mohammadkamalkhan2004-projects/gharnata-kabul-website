@@ -5,6 +5,7 @@ import { ProvinceFilter } from '@/components/sections/ProvinceFilter'
 import { Container } from '@/components/ui/Container'
 import { Link } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/routing'
+import { buildMetadata } from '@/lib/seo'
 import { cn } from '@/lib/cn'
 import { provinceName } from '@/lib/provinces'
 import { getProjects, getSectors } from '@/lib/queries'
@@ -86,4 +87,10 @@ export default async function ProjectsPage({
       </Container>
     </>
   )
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }) {
+  const { locale } = await params
+  const t = await getTranslations({ locale })
+  return buildMetadata({ locale, path: '/projects', title: t('projects.title'), description: t('projects.intro') })
 }

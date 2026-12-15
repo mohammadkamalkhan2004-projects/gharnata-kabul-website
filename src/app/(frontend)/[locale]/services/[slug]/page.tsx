@@ -7,6 +7,7 @@ import { CallToAction } from '@/components/sections/CallToAction'
 import { Container } from '@/components/ui/Container'
 import { Link } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/routing'
+import { buildMetadata } from '@/lib/seo'
 import { getServiceBySlug, getServices } from '@/lib/queries'
 
 export default async function ServicePage({ params }: { params: Promise<{ locale: Locale; slug: string }> }) {
@@ -64,4 +65,17 @@ export default async function ServicePage({ params }: { params: Promise<{ locale
       <CallToAction title={t('home.ctaTitle')} text={t('home.ctaText')} button={t('home.ctaButton')} />
     </>
   )
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: Locale; slug: string }> }) {
+  const { locale, slug } = await params
+  const doc = await getServiceBySlug(slug, locale)
+  if (!doc) return {}
+  return buildMetadata({
+    locale,
+    path: `/services/${slug}`,
+    title: doc.title,
+    description: doc.summary,
+    image: doc.image && typeof doc.image === 'object' ? doc.image.url : null,
+  })
 }

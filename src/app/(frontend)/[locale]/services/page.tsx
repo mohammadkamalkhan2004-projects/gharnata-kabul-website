@@ -5,6 +5,7 @@ import { PageHeader } from '@/components/sections/PageHeader'
 import { Container } from '@/components/ui/Container'
 import { Link } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/routing'
+import { buildMetadata } from '@/lib/seo'
 import { getServices } from '@/lib/queries'
 
 export default async function ServicesPage({ params }: { params: Promise<{ locale: Locale }> }) {
@@ -46,4 +47,10 @@ export default async function ServicesPage({ params }: { params: Promise<{ local
       <CallToAction title={t('home.ctaTitle')} text={t('home.ctaText')} button={t('home.ctaButton')} />
     </>
   )
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }) {
+  const { locale } = await params
+  const t = await getTranslations({ locale })
+  return buildMetadata({ locale, path: '/services', title: t('services.title'), description: t('services.intro') })
 }

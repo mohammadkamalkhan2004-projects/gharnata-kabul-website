@@ -1,67 +1,162 @@
-# Payload Blank Template
+# Gharnata Construction and Engineering Consulting — Kabul office website
 
-This template comes configured with the bare minimum to get started on anything you need.
+The website of the Afghanistan office of Gharnata Consultant Engineers (GCE), in **English** (default), **Dari** and **Pashto**, with an admin dashboard where staff manage all content.
 
-## Quick start
+- **Public site:** home, about, services, projects (with filters), team, careers (with online applications), news, contact (proposal requests), privacy policy
+- **Admin dashboard** (`/admin`): projects, services, team, jobs, news, offices, page texts, site settings, and an inbox for proposal requests, job applications and profile downloads
+- **Languages:** every page exists at `/en/…`, `/fa/…` (Dari) and `/ps/…` (Pashto). Dari and Pashto are right-to-left. Content without a translation falls back to English.
 
-This template can be deployed directly from our Cloud hosting and it will setup MongoDB and cloud S3 object storage for media.
+## Technology
 
-## Quick Start - local setup
+| Part | Technology |
+|---|---|
+| Framework | Next.js 16 (App Router, React 19), TypeScript |
+| CMS / admin / API | Payload CMS 3 (inside the same Next.js app) |
+| Database | PostgreSQL 17 |
+| Styling | Tailwind CSS 4, fonts Archivo + Vazirmatn |
+| Languages | next-intl (interface text) + Payload localization (content) |
+| Forms | Server actions, Zod validation, honeypot + rate limiting, optional Cloudflare Turnstile |
+| Email | SMTP (Mailpit locally) |
+| Tests | Vitest (unit + integration), Playwright (end-to-end) |
 
-To spin up this template locally, follow these steps:
+---
 
-### Clone
+## Run it on your computer (localhost)
 
-After you click the `Deploy` button above, you'll want to have standalone copy of this repo on your machine. If you've already cloned this repo, skip to [Development](#development).
+### 1. Install the tools (once)
 
-### Development
+- **Node.js 22 LTS**: https://nodejs.org
+- **pnpm**: after installing Node, run `corepack enable pnpm` in a terminal (on Windows, use PowerShell as Administrator)
+- **Docker Desktop**: https://www.docker.com/products/docker-desktop, for PostgreSQL and the local mail inbox
+- **Git**: https://git-scm.com
 
-1. First [clone the repo](#clone) if you have not done so already
-2. `cd my-project && cp .env.example .env` to copy the example environment variables. You'll need to add the `MONGODB_URL` from your Cloud project to your `.env` if you want to use S3 storage and the MongoDB database that was created for you.
+### 2. Get the code and install packages
 
-3. `pnpm install && pnpm dev` to install dependencies and start the dev server
-4. open `http://localhost:3000` to open the app in your browser
+```bash
+git clone https://github.com/mohammadkamalkhan2004-projects/gharnata-kabul-website.git
+cd gharnata-kabul-website
+pnpm install
+```
 
-That's it! Changes made in `./src` will be reflected in your app. Follow the on-screen instructions to login and create your first admin user. Then check out [Production](#production) once you're ready to build and serve your app, and [Deployment](#deployment) when you're ready to go live.
+### 3. Settings file
 
-#### Docker (Optional)
+Copy the example settings:
 
-If you prefer to use Docker for local development instead of a local MongoDB instance, the provided docker-compose.yml file can be used.
+```bash
+cp .env.example .env
+```
 
-To do so, follow these steps:
+On Windows PowerShell, use `copy .env.example .env` instead.
 
-- Modify the `MONGODB_URL` in your `.env` file to `mongodb://127.0.0.1/<dbname>`
-- Modify the `docker-compose.yml` file's `MONGODB_URL` to match the above `<dbname>`
-- Run `docker-compose up` to start the database, optionally pass `-d` to run in the background.
+Open `.env` and change at least `PAYLOAD_SECRET` to a long random string, and `SEED_ADMIN_PASSWORD` to your own password.
 
-## How it works
+### 4. Start the database and mail inbox
 
-The Payload config is tailored specifically to the needs of most websites. It is pre-configured in the following ways:
+```bash
+docker compose up -d
+```
 
-### Collections
+### 5. Fill the database with the company content
 
-See the [Collections](https://payloadcms.com/docs/configuration/collections) docs for details on how to extend this functionality.
+```bash
+pnpm seed
+```
 
-- #### Users (Authentication)
+This loads the services, projects, team, offices, news and page texts from the company profile in all three languages, and creates the admin user from `SEED_ADMIN_EMAIL` / `SEED_ADMIN_PASSWORD`.
 
-  Users are auth-enabled collections that have access to the admin panel.
+> ⚠️ Running `pnpm seed` again **replaces** projects, services, team, news, jobs and offices with the original content. It does not touch users or the inbox. Only run it again if you want to reset the content.
 
-  For additional help, see the official [Auth Example](https://github.com/payloadcms/payload/tree/3.x/examples/auth) or the [Authentication](https://payloadcms.com/docs/authentication/overview#authentication-overview) docs.
+### 6. Start the website
 
-- #### Media
+```bash
+pnpm dev
+```
 
-  This is the uploads enabled collection. It features pre-configured sizes, focal point and manual resizing to help you manage your pictures.
+| What | Address |
+|---|---|
+| Website | http://localhost:3000 (redirects to `/en`) |
+| Admin dashboard | http://localhost:3000/admin |
+| Emails sent by the site | http://localhost:8025 (Mailpit) |
 
-### Docker
+### Without Docker
 
-Alternatively, you can use [Docker](https://www.docker.com) to spin up this template locally. To do so, follow these steps:
+Install PostgreSQL 17 yourself (https://www.postgresql.org/download/), create a database called `gharnata`, and set `DATABASE_URL` in `.env` to match your user and password. Emails will fail quietly without a mail server, but forms still save to the admin inbox.
 
-1. Follow [steps 1 and 2 from above](#development), the docker-compose file will automatically use the `.env` file in your project root
-1. Next run `docker-compose up`
-1. Follow [steps 4 and 5 from above](#development) to login and create your first admin user
+---
 
-That's it! The Docker instance will help you get up and running quickly while also standardizing the development environment across your teams.
+## Using the admin dashboard
 
-## Questions
+Sign in at `/admin` with the seeded admin account.
 
-If you have any issues or questions, reach out to us on [Discord](https://discord.com/invite/payload) or start a [GitHub discussion](https://github.com/payloadcms/payload/discussions).
+- **Switch content language:** use the locale selector at the top of any document (English / دری / پښتو). Fill in each language and save.
+- **Add photos:** open a project, service, team member or news item and upload an image. Until a photo is uploaded, the site shows a branded geometric placeholder, so nothing looks broken.
+- **Home page:** *Pages → Home page* sets the headline, an optional hero photo and the featured projects.
+- **Contact details, notification emails, logo, company profile PDF, key figures:** *Settings → Site settings*.
+  - Set **inquiry emails** and **application emails**: these addresses receive new submissions.
+  - Upload the **company profile PDF**. Visitors can download it after entering their name, organisation and email.
+  - Upload the **logo**. Until then a "GHARNATA" wordmark is used.
+- **Sister offices' websites:** *Settings → Offices*, field *Website*.
+- **Jobs:** *Careers → Jobs*. Tick **Open** to publish a position. The seeded "Structural Engineer" job is a closed sample.
+- **Inbox:** *Inbox → Proposal requests / Applications / Profile downloads*. Set a status and add internal notes. CVs can only be opened by Admin and HR users.
+
+**Roles:** *Admin* (everything), *Editor* (website content and media), *HR* (jobs and applications). Create users under *Settings → Users*.
+
+## Changing the colours or fonts
+
+All colours are defined in one place: `src/app/(frontend)/globals.css`, in the `@theme` block (`--color-brand`, `--color-paper`, …). Change the hex values and the whole site follows.
+
+---
+
+## Tests
+
+```bash
+pnpm test:unit     # fast checks (validation, formatting, translations, SEO)
+pnpm test:int      # database checks (access rules, translations, seed); uses the database "<name>_test"
+pnpm test:e2e      # browser tests; starts `pnpm dev` if no server is running
+```
+
+Integration tests need a database called `gharnata_test`. Create it once:
+
+```bash
+docker compose exec postgres createdb -U postgres gharnata_test
+```
+
+End-to-end tests need the browsers installed once with `pnpm exec playwright install chromium`, and a seeded database (`pnpm seed`).
+
+---
+
+## Going live later (server + domain)
+
+The project is ready to deploy; only configuration changes are needed.
+
+1. **Server:** any Linux VPS with Docker. `docker-compose.prod.yml` runs the website and PostgreSQL together.
+2. **Settings:** create `.env.production` from `.env.example` and set:
+   - `NEXT_PUBLIC_SITE_URL=https://your-domain`
+   - a new long `PAYLOAD_SECRET`
+   - real SMTP details (`SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `MAIL_FROM_ADDRESS`)
+   - optional: `S3_*` for Cloudflare R2 or AWS S3 file storage, and `NEXT_PUBLIC_TURNSTILE_SITE_KEY` / `TURNSTILE_SECRET_KEY` for extra spam protection
+3. **Start:** `docker compose -f docker-compose.prod.yml up -d --build`. On first start the database tables are created automatically from `src/migrations`.
+4. **HTTPS:** put Caddy, Nginx or Traefik in front of port 3000 with a certificate for the domain.
+5. **Content:** run the seed once inside the container, or move your local database with `pg_dump` / `pg_restore` and copy the `uploads/` folder.
+
+**When you change the content model** (fields or collections in `src/collections`), create a migration before deploying:
+
+```bash
+pnpm payload migrate:create <name>
+```
+
+## Project structure
+
+```
+src/
+  app/(frontend)/[locale]/   public pages (one folder per page)
+  app/(payload)/             admin dashboard and API (generated by Payload)
+  collections/, globals/     content model: what staff can edit
+  components/                header, footer, forms, sections, geometric artwork
+  i18n/                      language routing
+  lib/                       data queries, forms (validation, actions), SEO, formatting
+  seed/                      initial content in English, Dari and Pashto
+  migrations/                database migrations for production
+messages/                    interface text: en.json, fa.json (Dari), ps.json (Pashto)
+tests/                       unit, integration and end-to-end tests
+```

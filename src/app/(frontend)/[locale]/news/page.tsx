@@ -4,6 +4,7 @@ import { PageHeader } from '@/components/sections/PageHeader'
 import { Container } from '@/components/ui/Container'
 import { Link } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/routing'
+import { buildMetadata } from '@/lib/seo'
 import { formatDate, formatNumber } from '@/lib/format'
 import { getNews } from '@/lib/queries'
 
@@ -65,4 +66,10 @@ export default async function NewsPage({
       </Container>
     </>
   )
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }) {
+  const { locale } = await params
+  const t = await getTranslations({ locale })
+  return buildMetadata({ locale, path: '/news', title: t('news.title'), description: t('news.intro') })
 }

@@ -2,6 +2,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { PageHeader } from '@/components/sections/PageHeader'
 import { Container } from '@/components/ui/Container'
 import type { Locale } from '@/i18n/routing'
+import { buildMetadata } from '@/lib/seo'
 import { getSectors, getSiteSettings } from '@/lib/queries'
 import { InquiryForm } from '@/components/forms/InquiryForm'
 import { ProfileDownload } from '@/components/forms/ProfileDownload'
@@ -71,4 +72,10 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
       </Container>
     </>
   )
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }) {
+  const { locale } = await params
+  const t = await getTranslations({ locale })
+  return buildMetadata({ locale, path: '/contact', title: t('contact.title'), description: t('contact.intro') })
 }

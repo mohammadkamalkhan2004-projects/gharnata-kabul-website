@@ -3,6 +3,7 @@ import { PageHeader } from '@/components/sections/PageHeader'
 import { Container } from '@/components/ui/Container'
 import { Link } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/routing'
+import { buildMetadata } from '@/lib/seo'
 import { formatDate } from '@/lib/format'
 import { getOpenJobs } from '@/lib/queries'
 import { ApplicationSection } from '@/components/forms/ApplicationSection'
@@ -53,4 +54,10 @@ export default async function CareersPage({ params }: { params: Promise<{ locale
       </Container>
     </>
   )
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }) {
+  const { locale } = await params
+  const t = await getTranslations({ locale })
+  return buildMetadata({ locale, path: '/careers', title: t('careers.title'), description: t('careers.intro') })
 }

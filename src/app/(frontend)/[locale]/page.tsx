@@ -9,6 +9,7 @@ import { Container } from '@/components/ui/Container'
 import { SectionHeading } from '@/components/ui/SectionHeading'
 import { Link } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/routing'
+import { buildMetadata, organizationJsonLd, siteUrl } from '@/lib/seo'
 import { formatDate, formatNumber } from '@/lib/format'
 import { getHomePage, getNews, getOffices, getProjects, getServices, getSiteSettings } from '@/lib/queries'
 import type { Project } from '@/payload-types'
@@ -38,8 +39,16 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
     { value: settings.specialistCount ?? 25, label: t('home.figureSpecialists') },
   ]
 
+  const jsonLd = organizationJsonLd({
+    siteUrl: siteUrl(),
+    name: t('meta.siteName'),
+    email: settings.email,
+    phone: settings.phone,
+  })
+
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
       {/* Hero: the eight-pointed star set out as a technical drawing */}
       <section className="relative overflow-hidden border-b border-line">
         <Container className="grid items-center gap-10 py-14 md:py-20 lg:grid-cols-12 lg:py-24">
@@ -207,4 +216,13 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
       />
     </>
   )
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }) {
+  const { locale } = await params
+  const t = await getTranslations({ locale })
+  return {
+    ...buildMetadata({ locale, path: '/', title: t('meta.siteName'), description: t('meta.description') }),
+    title: { absolute: `${t('meta.siteName')} | ${t('meta.shortName')}` },
+  }
 }

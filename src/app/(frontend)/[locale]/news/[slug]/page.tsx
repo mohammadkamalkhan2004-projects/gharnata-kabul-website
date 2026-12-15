@@ -5,6 +5,7 @@ import { RichText } from '@/components/RichText'
 import { Container } from '@/components/ui/Container'
 import { Link } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/routing'
+import { buildMetadata } from '@/lib/seo'
 import { formatDate } from '@/lib/format'
 import { getArticleBySlug } from '@/lib/queries'
 
@@ -36,4 +37,17 @@ export default async function ArticlePage({ params }: { params: Promise<{ locale
       </Container>
     </article>
   )
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: Locale; slug: string }> }) {
+  const { locale, slug } = await params
+  const doc = await getArticleBySlug(slug, locale)
+  if (!doc) return {}
+  return buildMetadata({
+    locale,
+    path: `/news/${slug}`,
+    title: doc.title,
+    description: doc.excerpt,
+    image: doc.cover && typeof doc.cover === 'object' ? doc.cover.url : null,
+  })
 }
