@@ -19,8 +19,8 @@ fi
 
 echo "==> Starting the database"
 bash .devcontainer/services.sh
-sudo -u postgres psql -qc "ALTER USER postgres PASSWORD 'postgres';"
-sudo -u postgres createdb gharnata 2>/dev/null || true
+sudo runuser -u postgres -- psql -qc "ALTER USER postgres PASSWORD 'postgres';"
+sudo runuser -u postgres -- createdb gharnata 2>/dev/null || true
 
 echo "==> Installing pnpm and the website's packages"
 npm install -g pnpm@10 > /dev/null
