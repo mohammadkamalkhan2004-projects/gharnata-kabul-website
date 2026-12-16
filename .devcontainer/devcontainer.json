@@ -1,10 +1,8 @@
 {
   // GitHub Codespaces / Dev Containers: everything the website needs, ready in the browser.
+  // PostgreSQL and the Mailpit email inbox are installed directly in the container (no Docker needed).
   "name": "Gharnata Kabul website",
   "image": "mcr.microsoft.com/devcontainers/javascript-node:1-22-bookworm",
-  "features": {
-    "ghcr.io/devcontainers/features/docker-in-docker:2": {}
-  },
   "forwardPorts": [3000, 8025],
   "portsAttributes": {
     "3000": { "label": "Website", "onAutoForward": "openBrowser" },
@@ -12,10 +10,11 @@
     "5432": { "label": "Database", "onAutoForward": "ignore" },
     "1025": { "label": "SMTP", "onAutoForward": "ignore" }
   },
-  // First start only: install packages, create .env, start the database, load the content.
+  // First start only: install the database, packages, create .env and load the content.
   "postCreateCommand": "bash .devcontainer/setup.sh",
-  // Every start: database + mail inbox back up, then the website.
-  "postStartCommand": "docker compose up -d",
+  // Every start: database and email inbox back up.
+  "postStartCommand": "bash .devcontainer/services.sh",
+  // Every time you open the codespace: start the website.
   "postAttachCommand": "bash .devcontainer/start.sh",
   "customizations": {
     "vscode": {
