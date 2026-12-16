@@ -1,0 +1,25 @@
+{
+  // GitHub Codespaces / Dev Containers: everything the website needs, ready in the browser.
+  "name": "Gharnata Kabul website",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:22",
+  "features": {
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {}
+  },
+  "forwardPorts": [3000, 8025],
+  "portsAttributes": {
+    "3000": { "label": "Website", "onAutoForward": "openBrowser" },
+    "8025": { "label": "Email inbox (Mailpit)", "onAutoForward": "silent" },
+    "5432": { "label": "Database", "onAutoForward": "ignore" },
+    "1025": { "label": "SMTP", "onAutoForward": "ignore" }
+  },
+  // First start only: install packages, create .env, start the database, load the content.
+  "postCreateCommand": "bash .devcontainer/setup.sh",
+  // Every start: database + mail inbox back up, then the website.
+  "postStartCommand": "docker compose up -d",
+  "postAttachCommand": "bash .devcontainer/start.sh",
+  "customizations": {
+    "vscode": {
+      "extensions": ["dbaeumer.vscode-eslint", "bradlc.vscode-tailwindcss"]
+    }
+  }
+}

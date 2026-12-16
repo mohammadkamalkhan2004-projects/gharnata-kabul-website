@@ -17,15 +17,24 @@ const securityHeaders = [
     : []),
 ]
 
+// GitHub Codespaces opens the site at <codespace>-3000.app.github.dev while the server sees localhost.
+const inCodespace = process.env.CODESPACES === 'true'
+const codespaceOrigins = ['*.app.github.dev']
+
 const nextConfig: NextConfig = {
   output: 'standalone',
+  ...(inCodespace ? { allowedDevOrigins: codespaceOrigins } : {}),
   poweredByHeader: false,
   async headers() {
     return [{ source: '/:path*', headers: securityHeaders }]
   },
   experimental: {
     // Job applications include a CV of up to 5 MB.
-    serverActions: { bodySizeLimit: '6mb' },
+    serverActions: {
+      bodySizeLimit: '6mb',
+      // Trusted only inside a Codespace, never in production.
+      ...(inCodespace ? { allowedOrigins: codespaceOrigins } : {}),
+    },
   },
   images: {
     localPatterns: [

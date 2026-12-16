@@ -21,6 +21,21 @@ The website of the Afghanistan office of Gharnata Consultant Engineers (GCE), in
 
 ---
 
+## Run it in GitHub Codespaces (nothing to install)
+
+A Codespace is a computer in the cloud that opens in your browser. The project's `.devcontainer` folder sets everything up there automatically.
+
+1. On the GitHub page of this repository, click the green **Code** button → **Codespaces** tab → **Create codespace on main**.
+2. Wait while it builds. The **first time takes about 5–10 minutes**: it installs packages, starts the database and loads the content (you can watch it in the terminal at the bottom).
+3. When the terminal shows **`✓ Ready`**, open the **PORTS** tab next to the terminal and click the **globe icon** on the row **Website (3000)**. The site opens in a new browser tab.
+4. Add `/admin` to that address for the dashboard (login: `admin@gharnata.af` / `ChangeMe!2026`). The row **Email inbox (8025)** shows the emails the site sends.
+
+Next time: GitHub → **Code** → **Codespaces** → click your existing codespace. The website starts by itself. A codespace stops after 30 minutes without use; your data is kept until you delete the codespace.
+
+The site address is private to your GitHub account. To show it to someone else, right-click port 3000 in the PORTS tab → **Port Visibility** → **Public**.
+
+---
+
 ## Run it on your computer (localhost)
 
 ### 1. Install the tools (once)
