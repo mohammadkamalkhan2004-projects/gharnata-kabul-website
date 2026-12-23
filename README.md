@@ -32,7 +32,7 @@ A live link you can send to anyone, with the admin panel working. Free tiers are
    - `SEED_ADMIN_PASSWORD`: a strong password for the admin
    - `SITE_NOINDEX`: `true` (keeps Google away while it is a demo)
 3. Click **Deploy**. The first build fails because there is no database yet. That is expected.
-4. In the project: **Storage → Create Database → Neon (Postgres) → Continue**, keep the defaults, **Connect**. This adds `DATABASE_URL`.
+4. In the project: **Storage → Create Database → Neon (Postgres) → Continue**, choose the region **Frankfurt** (the site runs there), **Connect**. This adds `DATABASE_URL`.
 5. **Storage → Create → Blob → Create**, then **Connect** it to the project. This adds `BLOB_READ_WRITE_TOKEN` (photos and CVs are stored there).
 6. **Deployments** → the ⋯ menu on the latest deployment → **Redeploy**. The build creates the database tables and loads the company content (only into an empty database; later deploys never overwrite edits).
 7. Open the address Vercel shows (e.g. `https://gharnata-kabul.vercel.app`), and `/admin` for the dashboard.
