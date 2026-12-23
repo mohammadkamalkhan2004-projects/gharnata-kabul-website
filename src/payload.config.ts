@@ -46,6 +46,14 @@ export default buildConfig({
     user: Users.slug,
     importMap: { baseDir: path.resolve(dirname) },
     meta: { titleSuffix: ' · Gharnata Admin' },
+    // Keep the Vercel Blob upload handler in the generated import map even when this machine
+    // runs without Blob (dev regenerates the map); a Vercel deployment needs it.
+    dependencies: {
+      vercelBlobClientUploadHandler: {
+        path: '@payloadcms/storage-vercel-blob/client#VercelBlobClientUploadHandler',
+        type: 'component',
+      },
+    },
   },
   i18n: { supportedLanguages: { en, fa }, fallbackLanguage: 'en' },
   localization: {
