@@ -2,6 +2,7 @@ import { postgresAdapter } from '@payloadcms/db-postgres'
 import { nodemailerAdapter } from '@payloadcms/email-nodemailer'
 import { lexicalEditor } from '@payloadcms/richtext-lexical'
 import { s3Storage } from '@payloadcms/storage-s3'
+import { vercelBlobStorage } from '@payloadcms/storage-vercel-blob'
 import { en } from '@payloadcms/translations/languages/en'
 import { fa } from '@payloadcms/translations/languages/fa'
 import path from 'path'
@@ -32,9 +33,15 @@ const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
 
 const useS3 = Boolean(process.env.S3_BUCKET)
+// On Vercel the disk is temporary, so uploads go to Vercel Blob when its store is connected.
+const useVercelBlob = !useS3 && Boolean(process.env.BLOB_READ_WRITE_TOKEN)
+
+// Same rule as siteUrl() in src/lib/seo.ts: explicit URL, else the Vercel production address, else localhost.
+const vercelUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
+const serverURL = (process.env.NEXT_PUBLIC_SITE_URL || (vercelUrl ? `https://${vercelUrl}` : 'http://localhost:3000')).replace(/\/$/, '')
 
 export default buildConfig({
-  serverURL: process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000',
+  serverURL,
   admin: {
     user: Users.slug,
     importMap: { baseDir: path.resolve(dirname) },
@@ -102,5 +109,14 @@ export default buildConfig({
           },
         }),
       ]
-    : [],
+    : useVercelBlob
+      ? [
+          vercelBlobStorage({
+            collections: { media: true, cvs: true },
+            token: process.env.BLOB_READ_WRITE_TOKEN,
+            // Random file names so stored CVs cannot be guessed; they are still served through Payload's access rules.
+            addRandomSuffix: true,
+          }),
+        ]
+      : [],
 })

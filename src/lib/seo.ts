@@ -1,7 +1,14 @@
 import type { Metadata } from 'next'
 import { routing, type Locale } from '@/i18n/routing'
 
-export const siteUrl = (): string => (process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000').replace(/\/$/, '')
+/** Public address of the site: NEXT_PUBLIC_SITE_URL, else the Vercel production address, else localhost. */
+export const siteUrl = (): string => {
+  const vercel = process.env.VERCEL_PROJECT_PRODUCTION_URL
+  return (process.env.NEXT_PUBLIC_SITE_URL || (vercel ? `https://${vercel}` : 'http://localhost:3000')).replace(/\/$/, '')
+}
+
+/** Demo / preview deployments set SITE_NOINDEX=true so search engines stay out. */
+export const isNoIndex = (): boolean => process.env.SITE_NOINDEX === 'true'
 
 const ogLocale: Record<Locale, string> = { en: 'en_GB', fa: 'fa_AF', ps: 'ps_AF' }
 

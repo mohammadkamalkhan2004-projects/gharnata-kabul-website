@@ -21,6 +21,26 @@ The website of the Afghanistan office of Gharnata Consultant Engineers (GCE), in
 
 ---
 
+## Show it online for free (Vercel + Neon)
+
+A live link you can send to anyone, with the admin panel working. Free tiers are enough for a demo.
+
+1. Sign up at https://vercel.com with your GitHub account.
+2. **Add New… → Project** → pick `gharnata-kabul-website` → **Import**. Before clicking Deploy, open **Environment Variables** and add:
+   - `PAYLOAD_SECRET`: a long random text (e.g. 40 random letters and numbers)
+   - `SEED_ADMIN_EMAIL`: the admin login email, e.g. `admin@gharnata.af`
+   - `SEED_ADMIN_PASSWORD`: a strong password for the admin
+   - `SITE_NOINDEX`: `true` (keeps Google away while it is a demo)
+3. Click **Deploy**. The first build fails because there is no database yet. That is expected.
+4. In the project: **Storage → Create Database → Neon (Postgres) → Continue**, keep the defaults, **Connect**. This adds `DATABASE_URL`.
+5. **Storage → Create → Blob → Create**, then **Connect** it to the project. This adds `BLOB_READ_WRITE_TOKEN` (photos and CVs are stored there).
+6. **Deployments** → the ⋯ menu on the latest deployment → **Redeploy**. The build creates the database tables and loads the company content (only into an empty database; later deploys never overwrite edits).
+7. Open the address Vercel shows (e.g. `https://gharnata-kabul.vercel.app`), and `/admin` for the dashboard.
+
+Limits of the free demo: emails are not sent (no mail server is set), but every form is still saved in the admin **Inbox**. Vercel accepts uploads up to about 4.5 MB, so test CVs should be smaller than that.
+
+---
+
 ## Run it in GitHub Codespaces (nothing to install)
 
 A Codespace is a computer in the cloud that opens in your browser. The project's `.devcontainer` folder sets everything up there automatically.

@@ -22,7 +22,8 @@ const inCodespace = process.env.CODESPACES === 'true'
 const codespaceOrigins = ['*.app.github.dev']
 
 const nextConfig: NextConfig = {
-  output: 'standalone',
+  // Self-hosting (Docker) uses the standalone server; Vercel builds its own output.
+  ...(process.env.VERCEL ? {} : { output: 'standalone' as const }),
   ...(inCodespace ? { allowedDevOrigins: codespaceOrigins } : {}),
   poweredByHeader: false,
   async headers() {
