@@ -87,7 +87,11 @@
     "newsTitle": "Latest news",
     "ctaTitle": "Planning a project in Afghanistan?",
     "ctaText": "Tell us about the site, the scale and the timeline. We will reply within two working days with how we can help.",
-    "ctaButton": "Request a proposal"
+    "ctaButton": "Request a proposal",
+    "sliderLabel": "Project photos",
+    "slideOf": "Slide {n} of {total}",
+    "previousSlide": "Previous photo",
+    "nextSlide": "Next photo"
   },
   "about": {
     "title": "About Gharnata",

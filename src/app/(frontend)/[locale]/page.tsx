@@ -4,6 +4,7 @@ import { CmsImage } from '@/components/CmsImage'
 import { ServiceIcon } from '@/components/ServiceIcon'
 import { ProjectRegister } from '@/components/sections/ProjectRegister'
 import { CallToAction } from '@/components/sections/CallToAction'
+import { HeroSlider } from '@/components/sections/HeroSlider'
 import { ButtonLink } from '@/components/ui/ButtonLink'
 import { Container } from '@/components/ui/Container'
 import { SectionHeading } from '@/components/ui/SectionHeading'
@@ -12,7 +13,7 @@ import type { Locale } from '@/i18n/routing'
 import { buildMetadata, organizationJsonLd, siteUrl } from '@/lib/seo'
 import { formatDate, formatNumber } from '@/lib/format'
 import { getHomePage, getNews, getOffices, getProjects, getServices, getSiteSettings } from '@/lib/queries'
-import type { Project } from '@/payload-types'
+import type { Media, Project } from '@/payload-types'
 
 export default async function HomePage({ params }: { params: Promise<{ locale: Locale }> }) {
   const { locale } = await params
@@ -29,6 +30,10 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
 
   const chosen = (home.featuredProjects ?? []).filter((p): p is Project => typeof p === 'object' && p !== null)
   const featured = chosen.length ? chosen : await getProjects({ locale, featured: true, limit: 4 })
+  // Slider photos from the admin; the older single hero photo, if any, comes first.
+  const heroSlides = [home.heroImage, ...(home.heroImages ?? [])].filter(
+    (m): m is Media => typeof m === 'object' && m !== null && Boolean(m.url),
+  )
   const expertise = services.filter((s) => s.kind === 'expertise')
   const disciplines = services.filter((s) => s.kind === 'discipline')
 
@@ -51,13 +56,34 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
       {/* Hero: the eight-pointed star set out as a technical drawing */}
       <section className="relative overflow-hidden border-b border-line">
-        <Container className="grid items-center gap-10 py-14 md:py-20 lg:grid-cols-12 lg:py-24">
-          <div className="lg:col-span-7">
+        {/* Phones: headline → picture → description → buttons. Large screens: text left, picture right. */}
+        <Container className="grid gap-y-8 py-12 md:py-20 lg:grid-cols-12 lg:gap-x-10 lg:gap-y-0 lg:py-24">
+          <div className="lg:col-span-7 lg:row-start-1 lg:self-end">
             <p className="text-sm text-muted" dir={locale === 'en' ? 'ltr' : 'rtl'}>
               {t('home.coordinates')}
             </p>
             <h1 className="mt-6 text-display font-semibold">{home.heroTitle || t('home.heroTitle')}</h1>
-            <p className="mt-8 max-w-xl text-xl leading-relaxed text-muted">{home.heroText || t('home.heroText')}</p>
+          </div>
+          <div data-testid="hero-visual" className="lg:col-span-5 lg:col-start-8 lg:row-span-2 lg:row-start-1 lg:self-center">
+            {heroSlides.length ? (
+              <HeroSlider>
+                {heroSlides.map((media, i) => (
+                  <CmsImage
+                    key={media.id}
+                    media={media}
+                    placeholderLabel=""
+                    priority={i === 0}
+                    sizes="(min-width: 1024px) 40vw, 100vw"
+                    className="h-full w-full"
+                  />
+                ))}
+              </HeroSlider>
+            ) : (
+              <HeroDrawing className="mx-auto w-full max-w-[300px] text-brand sm:max-w-[380px] lg:max-w-[520px]" />
+            )}
+          </div>
+          <div data-testid="hero-text" className="lg:col-span-7 lg:row-start-2 lg:mt-8">
+            <p className="max-w-xl text-xl leading-relaxed text-muted">{home.heroText || t('home.heroText')}</p>
             <div className="mt-10 flex flex-wrap gap-4">
               <ButtonLink href="/projects">{t('home.heroPrimary')}</ButtonLink>
               <ButtonLink href="/contact" variant="secondary">
@@ -65,13 +91,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
               </ButtonLink>
             </div>
           </div>
-          <div className="relative lg:col-span-5">
-            <HeroDrawing className="mx-auto w-full max-w-[520px] text-brand" />
-          </div>
         </Container>
-        {home.heroImage && typeof home.heroImage === 'object' ? (
-          <CmsImage media={home.heroImage} placeholderLabel="" priority className="aspect-[21/9] w-full" />
-        ) : null}
       </section>
 
       {/* Figures, set like a drawing's title block */}

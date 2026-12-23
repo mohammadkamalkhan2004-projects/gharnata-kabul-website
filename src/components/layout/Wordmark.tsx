@@ -1,4 +1,5 @@
 import Image from 'next/image'
+import { imageSrc } from '@/lib/imageSrc'
 import type { Media } from '@/payload-types'
 import { octagram, toPoints } from '../art/geometry'
 
@@ -19,7 +20,7 @@ export function StarMark({ className }: { className?: string }) {
 export function Wordmark({ logo, subline, inverse = false }: { logo?: Media | number | null; subline: string; inverse?: boolean }) {
   if (logo && typeof logo === 'object' && logo.url) {
     return (
-      <Image src={logo.url} alt="Gharnata" width={logo.width ?? 160} height={logo.height ?? 48} className="h-10 w-auto" />
+      <Image src={imageSrc(logo.url)} alt="Gharnata" width={logo.width ?? 160} height={logo.height ?? 48} className="h-10 w-auto" />
     )
   }
   return (

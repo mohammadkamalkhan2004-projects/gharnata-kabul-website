@@ -14,7 +14,20 @@ export const HomePage: GlobalConfig = {
       admin: { description: 'Leave empty to use the default headline.' },
     },
     { name: 'heroText', type: 'textarea', localized: true },
-    { name: 'heroImage', type: 'upload', relationTo: 'media' },
+    {
+      name: 'heroImages',
+      label: 'Hero slider photos',
+      type: 'upload',
+      relationTo: 'media',
+      hasMany: true,
+      maxRows: 5,
+      admin: {
+        description:
+          'Two or three wide photos (landscape, at least 1600 px wide) shown as a slider at the top of the home page. Empty = the geometric drawing.',
+      },
+    },
+    // Earlier single hero photo; kept so existing databases update cleanly. Shown first in the slider if set.
+    { name: 'heroImage', type: 'upload', relationTo: 'media', admin: { hidden: true } },
     {
       name: 'featuredProjects',
       type: 'relationship',

@@ -1038,6 +1038,10 @@ export interface HomePage {
    */
   heroTitle?: string | null;
   heroText?: string | null;
+  /**
+   * Two or three wide photos (landscape, at least 1600 px wide) shown as a slider at the top of the home page. Empty = the geometric drawing.
+   */
+  heroImages?: (number | Media)[] | null;
   heroImage?: (number | null) | Media;
   /**
    * Projects shown on the home page, in this order. Empty = projects marked “featured”.
@@ -1185,6 +1189,7 @@ export interface SiteSetting {
 export interface HomePageSelect<T extends boolean = true> {
   heroTitle?: T;
   heroText?: T;
+  heroImages?: T;
   heroImage?: T;
   featuredProjects?: T;
   updatedAt?: T;

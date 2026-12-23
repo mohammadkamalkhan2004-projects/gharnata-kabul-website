@@ -2,6 +2,7 @@ import Image from 'next/image'
 import type { Media } from '@/payload-types'
 import { ImagePlaceholder } from './ImagePlaceholder'
 import { cn } from '@/lib/cn'
+import { imageSrc } from '@/lib/imageSrc'
 
 /** Renders an uploaded image, or the branded placeholder when there is none yet. */
 export function CmsImage({
@@ -25,7 +26,7 @@ export function CmsImage({
   return (
     <div className={cn('relative overflow-hidden bg-stone', className)}>
       <Image
-        src={media.url}
+        src={imageSrc(media.url)}
         alt={alt ?? media.alt ?? ''}
         fill
         sizes={sizes}
