@@ -18,7 +18,8 @@
     "test:e2e": "playwright test",
     "test:int": "cross-env NODE_OPTIONS=--no-deprecation vitest run tests/int",
     "test:unit": "vitest run tests/unit",
-    "seed": "cross-env NODE_OPTIONS=--no-deprecation tsx src/seed/run.ts"
+    "seed": "cross-env NODE_OPTIONS=--no-deprecation tsx src/seed/run.ts",
+    "preview:static": "node scripts/build-static-preview.mjs"
   },
   "dependencies": {
     "@payloadcms/db-postgres": "3.96.0",

@@ -59,7 +59,8 @@
     "downloadProfile": "Download company profile",
     "phone": "Phone",
     "email": "Email",
-    "address": "Address"
+    "address": "Address",
+    "previewBanner": "Preview for review. Some features, such as sending forms, are switched off in this preview."
   },
   "status": {
     "completed": "Completed",
@@ -189,7 +190,8 @@
     "profileOpen": "Open company profile",
     "profileUnavailable": "The company profile is being updated. Please contact us and we will send it to you.",
     "privacyNote": "We use these details only to respond to you. See our privacy policy.",
-    "close": "Close"
+    "close": "Close",
+    "previewNotice": "This is a preview, so the form can't be sent yet. It will work on the live website."
   },
   "errors": {
     "required": "This field is required.",

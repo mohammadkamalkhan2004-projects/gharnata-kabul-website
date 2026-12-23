@@ -5,6 +5,8 @@ import { NextIntlClientProvider, hasLocale } from 'next-intl'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 import type { Metadata, Viewport } from 'next'
 import { siteUrl, isNoIndex } from '@/lib/seo'
+import { basePath, isStaticPreview } from '@/lib/preview'
+import { PreviewBanner } from '@/components/layout/PreviewBanner'
 import { routing, isRtl, type Locale } from '@/i18n/routing'
 import { Header } from '@/components/layout/Header'
 import { Footer } from '@/components/layout/Footer'
@@ -35,7 +37,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     title: { default: t('siteName'), template: `%s | ${t('shortName')}` },
     description: t('description'),
     applicationName: t('shortName'),
-    icons: { icon: '/icon.svg' },
+    icons: { icon: `${basePath}/icon.svg` },
     ...(isNoIndex() ? { robots: { index: false, follow: false } } : {}),
   }
 }
@@ -63,6 +65,7 @@ export default async function LocaleLayout({
     >
       <body>
         <NextIntlClientProvider>
+          {isStaticPreview && <PreviewBanner />}
           <Header locale={locale as Locale} />
           <main id="main">{children}</main>
           <Footer locale={locale as Locale} />

@@ -21,6 +21,21 @@ The website of the Afghanistan office of Gharnata Consultant Engineers (GCE), in
 
 ---
 
+## Preview for review on GitHub Pages (free, read-only)
+
+A snapshot of the public pages in all three languages at
+https://mohammadkamalkhan2004-projects.github.io/gharnata-kabul-website/ for clients to review.
+Forms show a "preview" note and the admin is not included.
+
+To refresh it after changes:
+
+1. Use a database created with migrations and loaded with content, e.g. an empty database filled with
+   `NODE_ENV=production pnpm seed` (a database used by `pnpm dev` asks a question and stalls).
+2. `DATABASE_URL=<that database> pnpm preview:static` writes the snapshot to `preview-out/`.
+3. Publish `preview-out/` as the `gh-pages` branch (replace its contents and push).
+
+---
+
 ## Show it online for free (Vercel + Neon)
 
 A live link you can send to anyone, with the admin panel working. Free tiers are enough for a demo.

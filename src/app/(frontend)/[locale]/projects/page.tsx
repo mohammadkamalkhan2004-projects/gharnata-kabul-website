@@ -1,6 +1,7 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { PageHeader } from '@/components/sections/PageHeader'
 import { ProjectRegister } from '@/components/sections/ProjectRegister'
+import { isStaticPreview } from '@/lib/preview'
 import { ProvinceFilter } from '@/components/sections/ProvinceFilter'
 import { Container } from '@/components/ui/Container'
 import { Link } from '@/i18n/navigation'
@@ -45,6 +46,8 @@ export default async function ProjectsPage({
     <>
       <PageHeader title={t('projects.title')} intro={t('projects.intro')} />
       <Container className="py-12 md:py-16">
+        {/* Filters need the server; the static preview shows every project instead. */}
+        {!isStaticPreview && (
         <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
           <nav aria-label={t('common.sector')} className="flex flex-wrap gap-2">
             <Link href={{ pathname: '/projects', query: province ? { province } : {} }} className={chip(!sector)}>
@@ -69,6 +72,7 @@ export default async function ProjectsPage({
             sector={sector}
           />
         </div>
+        )}
         <p className="mt-10 text-sm text-muted" aria-live="polite">
           {t('projects.count', { count: projects.length })}
         </p>

@@ -25,6 +25,8 @@ const nextConfig: NextConfig = {
   // Self-hosting (Docker) uses the standalone server; Vercel builds its own output.
   ...(process.env.VERCEL ? {} : { output: 'standalone' as const }),
   ...(inCodespace ? { allowedDevOrigins: codespaceOrigins } : {}),
+  // Set only for the static GitHub Pages preview, which lives under /<repository-name>.
+  ...(process.env.NEXT_PUBLIC_BASE_PATH ? { basePath: process.env.NEXT_PUBLIC_BASE_PATH } : {}),
   poweredByHeader: false,
   async headers() {
     return [{ source: '/:path*', headers: securityHeaders }]

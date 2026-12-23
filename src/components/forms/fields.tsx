@@ -3,6 +3,7 @@
 import { useEffect, useRef, type ReactNode } from 'react'
 import { useFormStatus } from 'react-dom'
 import { useTranslations } from 'next-intl'
+import { isStaticPreview } from '@/lib/preview'
 import { cn } from '@/lib/cn'
 import { HONEYPOT_FIELD } from '@/lib/forms/guard'
 import { buttonStyles } from '../ui/ButtonLink'
@@ -76,6 +77,18 @@ export function Honeypot() {
 export function SubmitButton({ label }: { label: string }) {
   const { pending } = useFormStatus()
   const t = useTranslations('forms')
+  if (isStaticPreview) {
+    return (
+      <div className="space-y-3">
+        <p className="border-s-2 border-brand bg-brand-soft px-4 py-3 text-sm text-brand-dark" data-testid="preview-notice">
+          {t('previewNotice')}
+        </p>
+        <button type="button" disabled className={cn(buttonStyles.primary, 'disabled:opacity-60')}>
+          {label}
+        </button>
+      </div>
+    )
+  }
   return (
     <button type="submit" disabled={pending} className={cn(buttonStyles.primary, 'disabled:opacity-60')}>
       {pending ? t('sending') : label}

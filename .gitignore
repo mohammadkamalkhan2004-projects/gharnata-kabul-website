@@ -54,3 +54,4 @@ node_modules/
 
 # uploaded files (local storage)
 /uploads/
+/preview-out/
